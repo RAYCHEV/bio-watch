@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+#clockCanvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.digital-time {
+    font-size: 48px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    color: #333;
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 768px) {
+    .clock-wrapper {
+        padding: 20px;
+    }
+    
+    #clockCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .digital-time {
+        font-size: 36px;
+    }
+}

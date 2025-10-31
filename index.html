@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>26-Часов Часовник</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="clock-wrapper">
+            <canvas id="clockCanvas" width="600" height="600"></canvas>
+            <div class="digital-time" id="time26">--:--</div>
+        </div>
+    </div>
+    <span id="syncStatus" style="display:none;"></span>
+    <span id="syncText" style="display:none;"></span>
+    <span id="lastSync" style="display:none;"></span>
+    <span id="nextSync" style="display:none;"></span>
+    <span id="time24" style="display:none;"></span>
+    <script src="script.js"></script>
+</body>
+</html>
