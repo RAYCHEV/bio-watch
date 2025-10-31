@@ -207,18 +207,25 @@ class Clock26 {
     }
     
     drawNumbers() {
-        this.ctx.font = 'bold 24px Arial';
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
-        this.ctx.fillStyle = '#333';
         
         for (let i = 0; i < 13; i++) {
             const num = i === 0 ? 13 : i;
+            const num2 = num + 13;
             const angle = (i / 13) * 2 * Math.PI - Math.PI / 2;
-            const x = this.centerX + Math.cos(angle) * (this.radius - 40);
-            const y = this.centerY + Math.sin(angle) * (this.radius - 40);
             
-            this.ctx.fillText(num.toString(), x, y);
+            this.ctx.font = 'bold 24px Arial';
+            this.ctx.fillStyle = '#333';
+            const x1 = this.centerX + Math.cos(angle) * (this.radius - 40);
+            const y1 = this.centerY + Math.sin(angle) * (this.radius - 40);
+            this.ctx.fillText(num.toString(), x1, y1);
+            
+            this.ctx.font = 'bold 14px Arial';
+            this.ctx.fillStyle = '#999';
+            const x2 = this.centerX + Math.cos(angle) * (this.radius - 65);
+            const y2 = this.centerY + Math.sin(angle) * (this.radius - 65);
+            this.ctx.fillText(num2.toString(), x2, y2);
         }
     }
     
