@@ -245,22 +245,20 @@ class Clock26 {
     }
     
     drawHands(time26) {
-        if (time26.seconds < this.lastSeconds && this.lastSeconds - time26.seconds > 30) {
-            this.lastSeconds = time26.seconds;
-        } else if (time26.seconds >= this.lastSeconds || this.lastSeconds - time26.seconds <= 1) {
-            this.lastSeconds = time26.seconds;
-        }
+        const totalSeconds = time26.totalSeconds;
         
-        const smoothSeconds = this.lastSeconds + (time26.milliseconds / 1000);
+        const secondsIn13Hours = 13 * 3600;
+        const secondsIn1Hour = 3600;
+        const secondsIn1Minute = 60;
         
-        const secondAngle = (smoothSeconds / 60) * 2 * Math.PI - Math.PI / 2;
-        this.drawHand(secondAngle, this.radius - 50, 2, '#e74c3c', true);
+        const hourAngle = ((totalSeconds % secondsIn13Hours) / secondsIn13Hours) * 2 * Math.PI - Math.PI / 2;
+        this.drawHand(hourAngle, this.radius - 120, 8, '#2c3e50');
         
-        const minuteAngle = ((time26.minutes + time26.seconds / 60) / 60) * 2 * Math.PI - Math.PI / 2;
+        const minuteAngle = ((totalSeconds % secondsIn1Hour) / secondsIn1Hour) * 2 * Math.PI - Math.PI / 2;
         this.drawHand(minuteAngle, this.radius - 80, 6, '#3498db');
         
-        const hourAngle = ((time26.hours + time26.minutes / 60) / 13) * 2 * Math.PI - Math.PI / 2;
-        this.drawHand(hourAngle, this.radius - 120, 8, '#2c3e50');
+        const secondAngle = ((totalSeconds % secondsIn1Minute) / secondsIn1Minute) * 2 * Math.PI - Math.PI / 2;
+        this.drawHand(secondAngle, this.radius - 50, 2, '#e74c3c', true);
     }
     
     drawHand(angle, length, width, color, isSecondHand = false) {
